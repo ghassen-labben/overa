@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Heart, ShoppingBag } from "lucide-react";
-import { OLFACTORY_PILL_STYLES } from "@/lib/constants";
+import { getOlfactoryPillStyle } from "@/lib/constants";
 import { formatTnd, translateAccord, translateGender } from "@/lib/i18n";
 import type { Product, ProductSize } from "@/lib/types";
 import { useStore } from "./StoreProvider";
@@ -16,7 +16,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, defaultSize }: ProductCardProps) {
-  const { locale, t, addToCart, wishlistIds, toggleWishlist } = useStore();
+  const { locale, theme, t, addToCart, wishlistIds, toggleWishlist } = useStore();
   const initialSize: ProductSize =
     defaultSize || (product.stock_50ml > 0 ? "50ml" : product.stock_100ml > 0 ? "100ml" : "50ml");
 
@@ -26,11 +26,7 @@ export function ProductCard({ product, defaultSize }: ProductCardProps) {
   const price = selectedSize === "50ml" ? product.price_50ml : product.price_100ml;
   const stock = selectedSize === "50ml" ? product.stock_50ml : product.stock_100ml;
 
-  const genderStyle = OLFACTORY_PILL_STYLES[product.gender] || {
-    bg: "#1d1d22",
-    fg: "#f7f5f0",
-    border: "rgba(255,255,255,0.2)",
-  };
+  const genderStyle = getOlfactoryPillStyle(product.gender, theme);
 
   return (
     <article className={styles.card}>
@@ -86,11 +82,7 @@ export function ProductCard({ product, defaultSize }: ProductCardProps) {
             {translateGender(product.gender, locale)}
           </span>
           {product.accords.slice(0, 3).map((accord) => {
-            const st = OLFACTORY_PILL_STYLES[accord] || {
-              bg: "rgba(255,255,255,0.08)",
-              fg: "#ddd8cf",
-              border: "rgba(255,255,255,0.18)",
-            };
+            const st = getOlfactoryPillStyle(accord, theme);
             return (
               <span
                 key={accord}

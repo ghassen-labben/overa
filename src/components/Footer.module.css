@@ -1,5 +1,5 @@
 .footer {
-  background-color: #040405;
+  background-color: var(--bg-footer);
   border-top: 1px solid var(--border-hairline);
   margin-top: 96px;
 }

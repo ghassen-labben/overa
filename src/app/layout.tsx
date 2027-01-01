@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Jost } from "next/font/google";
 import { SITE_URL } from "@/lib/constants";
-import { getServerCartCookie, getServerLocale, getServerWishlistCookie } from "@/lib/i18n-server";
+import {
+  getServerCartCookie,
+  getServerLocale,
+  getServerTheme,
+  getServerWishlistCookie,
+} from "@/lib/i18n-server";
 import { StoreProvider } from "@/components/StoreProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -63,8 +68,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [locale, initialCart, initialWishlist] = await Promise.all([
+  const [locale, theme, initialCart, initialWishlist] = await Promise.all([
     getServerLocale(),
+    getServerTheme(),
     getServerCartCookie(),
     getServerWishlistCookie(),
   ]);
@@ -102,6 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={locale}
+      data-theme={theme}
       className={`${bebasNeue.variable} ${jost.variable}`}
     >
       <body>
@@ -111,6 +118,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         <StoreProvider
           initialLocale={locale}
+          initialTheme={theme}
           initialCart={initialCart}
           initialWishlist={initialWishlist}
         >

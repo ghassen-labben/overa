@@ -11,16 +11,20 @@ import {
 import {
   writeCartCookieClient,
   writeLocaleCookieClient,
+  writeThemeCookieClient,
   writeWishlistCookieClient,
 } from "@/lib/cookies";
 import { dictionary } from "@/lib/i18n";
-import type { CartCookieItem, HydratedCartItem, Locale, Product, ProductSize } from "@/lib/types";
+import type { CartCookieItem, HydratedCartItem, Locale, Product, ProductSize, Theme } from "@/lib/types";
 
 interface StoreContextValue {
   locale: Locale;
   t: (typeof dictionary)[Locale];
   setLocale: (next: Locale) => void;
   toggleLocale: () => void;
+  theme: Theme;
+  setTheme: (next: Theme) => void;
+  toggleTheme: () => void;
   cartItems: CartCookieItem[];
   hydratedCart: HydratedCartItem[];
   cartCount: number;
@@ -51,6 +55,7 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 
 interface StoreProviderProps {
   initialLocale: Locale;
+  initialTheme: Theme;
   initialCart: CartCookieItem[];
   initialWishlist: number[];
   children: React.ReactNode;
@@ -58,12 +63,14 @@ interface StoreProviderProps {
 
 export function StoreProvider({
   initialLocale,
+  initialTheme,
   initialCart,
   initialWishlist,
   children,
 }: StoreProviderProps) {
   const router = useRouter();
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  const [theme, setThemeState] = useState<Theme>(initialTheme);
   const [cartItems, setCartItems] = useState<CartCookieItem[]>(initialCart);
   const [wishlistIds, setWishlistIds] = useState<number[]>(initialWishlist);
   const [productMap, setProductMap] = useState<Record<number, Product>>({});
@@ -99,6 +106,18 @@ export function StoreProvider({
   const toggleLocale = useCallback(() => {
     setLocale(locale === "fr" ? "en" : "fr");
   }, [locale, setLocale]);
+
+  const setTheme = useCallback((next: Theme) => {
+    setThemeState(next);
+    writeThemeCookieClient(next);
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.theme = next;
+    }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  }, [theme, setTheme]);
 
   const fetchProductsForIds = useCallback(async (ids: number[]) => {
     const clean = Array.from(new Set(ids.filter((id) => id > 0)));
@@ -325,6 +344,9 @@ export function StoreProvider({
       t: dictionary[locale],
       setLocale,
       toggleLocale,
+      theme,
+      setTheme,
+      toggleTheme,
       cartItems,
       hydratedCart,
       cartCount,
@@ -354,6 +376,9 @@ export function StoreProvider({
       locale,
       setLocale,
       toggleLocale,
+      theme,
+      setTheme,
+      toggleTheme,
       cartItems,
       hydratedCart,
       cartCount,

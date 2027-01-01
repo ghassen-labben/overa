@@ -1,3 +1,5 @@
+import type { Theme } from "./types";
+
 export const FREE_DELIVERY_THRESHOLD_TND = 150;
 export const STANDARD_DELIVERY_FEE_TND = 7;
 export const GIFT_WRAP_FEE_TND = 5;
@@ -74,3 +76,51 @@ export const OLFACTORY_PILL_STYLES: Record<string, { bg: string; fg: string; bor
   saffron: { bg: "rgba(196, 94, 72, 0.16)", fg: "#f0b9aa", border: "rgba(196, 94, 72, 0.38)" },
   gourmand: { bg: "rgba(192, 148, 108, 0.16)", fg: "#ebd0b4", border: "rgba(192, 148, 108, 0.38)" },
 };
+
+export const OLFACTORY_PILL_STYLES_LIGHT: Record<string, { bg: string; fg: string; border: string }> = {
+  // Genders
+  homme: { bg: "#ececef", fg: "#18181b", border: "rgba(24, 24, 27, 0.20)" },
+  femme: { bg: "#faecee", fg: "#7d293e", border: "rgba(125, 41, 62, 0.22)" },
+  unisexe: { bg: "#e6e6e8", fg: "#0b0b0d", border: "rgba(11, 11, 13, 0.24)" },
+  // Accords (WCAG-AA legible satin tones on light surfaces)
+  boise: { bg: "rgba(138, 92, 46, 0.12)", fg: "#6e441c", border: "rgba(138, 92, 46, 0.28)" },
+  woody: { bg: "rgba(138, 92, 46, 0.12)", fg: "#6e441c", border: "rgba(138, 92, 46, 0.28)" },
+  agrumes: { bg: "rgba(180, 132, 22, 0.12)", fg: "#755206", border: "rgba(180, 132, 22, 0.28)" },
+  citrus: { bg: "rgba(180, 132, 22, 0.12)", fg: "#755206", border: "rgba(180, 132, 22, 0.28)" },
+  frais: { bg: "rgba(38, 118, 132, 0.11)", fg: "#155561", border: "rgba(38, 118, 132, 0.28)" },
+  fresh: { bg: "rgba(38, 118, 132, 0.11)", fg: "#155561", border: "rgba(38, 118, 132, 0.28)" },
+  aquatique: { bg: "rgba(34, 102, 142, 0.11)", fg: "#164d6d", border: "rgba(34, 102, 142, 0.28)" },
+  aquatic: { bg: "rgba(34, 102, 142, 0.11)", fg: "#164d6d", border: "rgba(34, 102, 142, 0.28)" },
+  floral: { bg: "rgba(164, 62, 88, 0.11)", fg: "#7f253c", border: "rgba(164, 62, 88, 0.28)" },
+  ambre: { bg: "rgba(172, 98, 28, 0.12)", fg: "#783f0a", border: "rgba(172, 98, 28, 0.28)" },
+  amber: { bg: "rgba(172, 98, 28, 0.12)", fg: "#783f0a", border: "rgba(172, 98, 28, 0.28)" },
+  oriental: { bg: "rgba(154, 78, 42, 0.12)", fg: "#733315", border: "rgba(154, 78, 42, 0.28)" },
+  epice: { bg: "rgba(166, 62, 38, 0.12)", fg: "#7d2712", border: "rgba(166, 62, 38, 0.28)" },
+  spicy: { bg: "rgba(166, 62, 38, 0.12)", fg: "#7d2712", border: "rgba(166, 62, 38, 0.28)" },
+  vanille: { bg: "rgba(168, 128, 52, 0.13)", fg: "#6c4f12", border: "rgba(168, 128, 52, 0.30)" },
+  vanilla: { bg: "rgba(168, 128, 52, 0.13)", fg: "#6c4f12", border: "rgba(168, 128, 52, 0.30)" },
+  musque: { bg: "rgba(92, 88, 86, 0.11)", fg: "#3f3c3a", border: "rgba(92, 88, 86, 0.26)" },
+  musky: { bg: "rgba(92, 88, 86, 0.11)", fg: "#3f3c3a", border: "rgba(92, 88, 86, 0.26)" },
+  aromatique: { bg: "rgba(74, 114, 62, 0.12)", fg: "#335728", border: "rgba(74, 114, 62, 0.28)" },
+  aromatic: { bg: "rgba(74, 114, 62, 0.12)", fg: "#335728", border: "rgba(74, 114, 62, 0.28)" },
+  sucre: { bg: "rgba(164, 88, 76, 0.11)", fg: "#7b3529", border: "rgba(164, 88, 76, 0.28)" },
+  sweet: { bg: "rgba(164, 88, 76, 0.11)", fg: "#7b3529", border: "rgba(164, 88, 76, 0.28)" },
+  cuire: { bg: "rgba(116, 82, 56, 0.12)", fg: "#593b22", border: "rgba(116, 82, 56, 0.28)" },
+  leather: { bg: "rgba(116, 82, 56, 0.12)", fg: "#593b22", border: "rgba(116, 82, 56, 0.28)" },
+  safran: { bg: "rgba(176, 56, 36, 0.12)", fg: "#822212", border: "rgba(176, 56, 36, 0.28)" },
+  saffron: { bg: "rgba(176, 56, 36, 0.12)", fg: "#822212", border: "rgba(176, 56, 36, 0.28)" },
+  gourmand: { bg: "rgba(154, 102, 54, 0.12)", fg: "#6e4418", border: "rgba(154, 102, 54, 0.28)" },
+};
+
+export function getOlfactoryPillStyle(
+  key: string,
+  theme: Theme
+): { bg: string; fg: string; border: string } {
+  const map = theme === "light" ? OLFACTORY_PILL_STYLES_LIGHT : OLFACTORY_PILL_STYLES;
+  return (
+    map[key] ||
+    (theme === "light"
+      ? { bg: "rgba(0, 0, 0, 0.06)", fg: "#27272a", border: "rgba(0, 0, 0, 0.16)" }
+      : { bg: "rgba(255, 255, 255, 0.08)", fg: "#ddd8cf", border: "rgba(255, 255, 255, 0.18)" })
+  );
+}

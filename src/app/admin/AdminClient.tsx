@@ -11,15 +11,18 @@ import {
   Lock,
   LogOut,
   Minus,
+  Moon,
   Package,
   Pencil,
   Plus,
   ShoppingCart,
+  Sun,
   Trash2,
   X,
 } from "lucide-react";
 import { STUDIO_IMAGE_PRESETS } from "@/lib/constants";
 import { formatTnd, translateOrderStatus } from "@/lib/i18n";
+import { useStore } from "@/components/StoreProvider";
 import type {
   Gender,
   InventoryStats,
@@ -397,9 +400,23 @@ export function AdminClient({
     return orders.filter((o) => o.status === orderFilter);
   }, [orders, orderFilter]);
 
+  const { theme, toggleTheme } = useStore();
+
   if (!authenticated) {
     return (
-      <div className={styles.loginWrap}>
+      <div className={styles.loginWrap} style={{ position: "relative" }}>
+        <button
+          type="button"
+          id="admin-theme-btn"
+          className="btn btn-ghost btn-sm"
+          style={{ position: "absolute", top: 20, right: 20 }}
+          aria-label={theme === "dark" ? "Mode clair" : "Mode nuit"}
+          onClick={toggleTheme}
+        >
+          {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+          <span>{theme === "dark" ? "Mode clair" : "Mode nuit"}</span>
+        </button>
+
         <form className={styles.loginCard} onSubmit={handleLogin}>
           <div style={{ display: "flex", justifyContent: "center" }}>
             <Lock size={26} color="var(--accent-champagne)" aria-hidden="true" />
@@ -454,6 +471,16 @@ export function AdminClient({
           </div>
 
           <div className={styles.topbarActions}>
+            <button
+              type="button"
+              id="admin-theme-btn"
+              className="btn btn-ghost btn-sm"
+              aria-label={theme === "dark" ? "Mode clair" : "Mode nuit"}
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+              <span>{theme === "dark" ? "Clair" : "Nuit"}</span>
+            </button>
             <Link href="/" className="btn btn-ghost btn-sm">
               <ExternalLink size={14} aria-hidden="true" />
               Voir la boutique

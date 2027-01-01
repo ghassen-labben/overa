@@ -1,5 +1,7 @@
 export type Locale = "fr" | "en";
 
+export type Theme = "dark" | "light";
+
 export type ProductSize = "50ml" | "100ml";
 
 export type Gender = "homme" | "femme" | "unisexe";

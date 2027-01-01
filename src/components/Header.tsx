@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Heart, MapPin, Menu, Search, ShoppingBag, Sparkles, X } from "lucide-react";
+import { Heart, MapPin, Menu, Moon, Search, ShoppingBag, Sparkles, Sun, X } from "lucide-react";
 import { useStore } from "./StoreProvider";
 import styles from "./Header.module.css";
 
@@ -13,6 +13,8 @@ export function Header() {
     locale,
     t,
     setLocale,
+    theme,
+    toggleTheme,
     cartCount,
     wishlistIds,
     setCartOpen,
@@ -36,6 +38,8 @@ export function Header() {
       locale={locale}
       t={t}
       setLocale={setLocale}
+      theme={theme}
+      toggleTheme={toggleTheme}
       cartCount={cartCount}
       wishlistCount={wishlistIds.length}
       onOpenCart={() => setCartOpen(true)}
@@ -57,6 +61,8 @@ interface HeaderInnerProps {
   locale: "fr" | "en";
   t: ReturnType<typeof useStore>["t"];
   setLocale: (l: "fr" | "en") => void;
+  theme: "dark" | "light";
+  toggleTheme: () => void;
   cartCount: number;
   wishlistCount: number;
   onOpenCart: () => void;
@@ -76,6 +82,8 @@ function HeaderInner({
   locale,
   t,
   setLocale,
+  theme,
+  toggleTheme,
   cartCount,
   wishlistCount,
   onOpenCart,
@@ -228,6 +236,34 @@ function HeaderInner({
 
             <button
               type="button"
+              id="header-theme-btn"
+              className={styles.iconBtn}
+              aria-pressed={theme === "light"}
+              aria-label={
+                theme === "dark"
+                  ? locale === "fr"
+                    ? "Mode clair"
+                    : "Light mode"
+                  : locale === "fr"
+                  ? "Mode nuit"
+                  : "Night mode"
+              }
+              title={
+                theme === "dark"
+                  ? locale === "fr"
+                    ? "Mode clair"
+                    : "Light mode"
+                  : locale === "fr"
+                  ? "Mode nuit"
+                  : "Night mode"
+              }
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
+            <button
+              type="button"
               id="header-cart-btn"
               className={styles.iconBtn}
               aria-label={t.nav.cart}
@@ -307,6 +343,25 @@ function HeaderInner({
                 <span style={{ fontSize: "0.95rem", color: "var(--accent-champagne)" }}>
                   {wishlistCount}
                 </span>
+              </button>
+
+              <button
+                type="button"
+                id="mobile-theme-btn"
+                className={styles.drawerLink}
+                style={{ width: "100%", textAlign: "left" }}
+                onClick={toggleTheme}
+              >
+                <span>
+                  {theme === "dark"
+                    ? locale === "fr"
+                      ? "Mode clair"
+                      : "Light mode"
+                    : locale === "fr"
+                    ? "Mode nuit"
+                    : "Night mode"}
+                </span>
+                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
               </button>
             </nav>
 

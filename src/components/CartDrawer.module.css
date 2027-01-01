@@ -91,14 +91,14 @@
 
 .progressTrack {
   height: 3px;
-  background-color: #202026;
+  background-color: var(--bg-track);
   border-radius: 2px;
   overflow: hidden;
 }
 
 .progressFill {
   height: 100%;
-  background: linear-gradient(90deg, #b8b8be, #ffffff);
+  background: var(--bg-progress-fill);
   transition: width 320ms var(--ease-luxury);
 }
 
@@ -304,7 +304,7 @@
   color: var(--text-muted);
   padding: 10px 12px;
   border-radius: var(--radius-xs);
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--surface-tint);
   border: 1px solid var(--border-hairline);
 }
 

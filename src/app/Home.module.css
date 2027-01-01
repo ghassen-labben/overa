@@ -43,6 +43,10 @@
   gap: 18px;
 }
 
+.heroCopy :global(.eyebrow) {
+  color: rgba(255, 255, 255, 0.78);
+}
+
 .heroTitle {
   font-family: var(--font-display);
   font-weight: 400;
@@ -50,17 +54,17 @@
   line-height: 1.03;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 .heroTitleAccent {
-  color: var(--accent-champagne);
+  color: #ffffff;
 }
 
 .heroSub {
   font-size: clamp(0.95rem, 1.4vw, 1.08rem);
   line-height: 1.65;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.78);
   max-width: 520px;
 }
 
@@ -72,12 +76,36 @@
   padding-top: 6px;
 }
 
+.heroActions :global(.btn-primary) {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #09090b;
+}
+
+.heroActions :global(.btn-primary:hover:not(:disabled)) {
+  background-color: #e4e4e7;
+  border-color: #e4e4e7;
+  color: #09090b;
+}
+
+.heroActions :global(.btn-outline) {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.heroActions :global(.btn-outline:hover:not(:disabled)) {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #09090b;
+}
+
 .heroProofRow {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, max-content));
   gap: 28px 44px;
   padding-top: 26px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
   max-width: 700px;
 }
 
@@ -88,7 +116,7 @@
   font-weight: 400;
   letter-spacing: 0.05em;
   line-height: 1.05;
-  color: var(--text-primary);
+  color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
 
@@ -98,7 +126,7 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.68);
   margin-top: 3px;
 }
 
@@ -218,7 +246,7 @@
 
 /* Quiz Spotlight Band */
 .quizBand {
-  background: linear-gradient(135deg, #0c0c0e 0%, #161619 100%);
+  background: var(--bg-quiz-band);
   border: 1px solid var(--border-champagne);
   border-radius: var(--radius-md);
   padding: 52px 48px;
@@ -252,7 +280,7 @@
   padding: 6px 14px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
-  background-color: rgba(6, 6, 7, 0.55);
+  background-color: var(--bg-obsidian);
   color: var(--text-secondary);
 }
 
@@ -387,11 +415,12 @@
   font-weight: 400;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: #ffffff;
 }
 
 .familyDesc {
   font-size: 0.78rem;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.78);
   margin-top: 4px;
 }
 
@@ -435,7 +464,7 @@
 }
 
 .compareColHighlight {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--table-highlight-bg);
   color: var(--accent-champagne) !important;
   font-weight: 600;
 }

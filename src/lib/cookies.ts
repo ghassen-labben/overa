@@ -1,8 +1,9 @@
-import type { CartCookieItem, Locale, ProductSize } from "./types";
+import type { CartCookieItem, Locale, ProductSize, Theme } from "./types";
 
 export const CART_COOKIE_NAME = "overa_cart";
 export const LANG_COOKIE_NAME = "overa_lang";
 export const WISHLIST_COOKIE_NAME = "overa_wishlist";
+export const THEME_COOKIE_NAME = "overa_theme";
 export const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 30; // 30 days
 
 function isValidSize(value: unknown): value is ProductSize {
@@ -71,6 +72,10 @@ export function parseLocaleCookie(raw: string | undefined | null): Locale {
   return raw === "en" ? "en" : "fr";
 }
 
+export function parseThemeCookie(raw: string | undefined | null): Theme {
+  return raw === "light" ? "light" : "dark";
+}
+
 export function writeClientCookie(name: string, value: string, maxAgeSeconds = COOKIE_MAX_AGE_SECONDS): void {
   if (typeof document === "undefined") return;
   document.cookie = `${name}=${value}; Max-Age=${maxAgeSeconds}; Path=/; SameSite=Lax`;
@@ -86,4 +91,8 @@ export function writeWishlistCookieClient(ids: number[]): void {
 
 export function writeLocaleCookieClient(locale: Locale): void {
   writeClientCookie(LANG_COOKIE_NAME, locale, 60 * 60 * 24 * 365);
+}
+
+export function writeThemeCookieClient(theme: Theme): void {
+  writeClientCookie(THEME_COOKIE_NAME, theme, 60 * 60 * 24 * 365);
 }

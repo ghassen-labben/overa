@@ -1,16 +1,32 @@
 :root {
-  /* Obsidian palette */
+  color-scheme: dark;
+
+  /* Night (Default) Obsidian palette */
   --bg-obsidian: #000000;
   --bg-surface: #0e0e10;
   --bg-surface-elevated: #161619;
   --bg-surface-hover: #1e1e23;
   --bg-overlay: rgba(0, 0, 0, 0.8);
+  --bg-header: rgba(6, 6, 7, 0.92);
+  --bg-announcement: #030304;
+  --bg-footer: #040405;
+  --bg-tray: #060608;
+  --bg-track: #202026;
+  --bg-progress-fill: linear-gradient(90deg, #b8b8be, #ffffff);
+  --bg-quiz-band: linear-gradient(135deg, #0c0c0e 0%, #161619 100%);
+  --bg-filter-bar: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.015) 100%);
+  --bg-sticky-bar: rgba(10, 10, 13, 0.96);
+  --bg-option: #0e0e10;
 
   /* Specular & tactile dark surface helpers */
   --surface-tint: rgba(255, 255, 255, 0.035);
   --surface-tint-hover: rgba(255, 255, 255, 0.075);
+  --seg-active-bg: rgba(255, 255, 255, 0.12);
+  --seg-active-border: rgba(255, 255, 255, 0.42);
+  --seg-specular: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --shadow-pill-active: 0 2px 12px rgba(255, 255, 255, 0.14);
   --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --table-highlight-bg: rgba(255, 255, 255, 0.06);
 
   /* Ink */
   --text-primary: #ffffff;
@@ -25,12 +41,19 @@
   --status-success: #6db38b;
   --status-warning: #dfb468;
   --status-danger: #d4736c;
+  --error-bg: rgba(212, 115, 108, 0.14);
+  --error-fg: #f4b7b2;
 
   /* Borders */
   --border-hairline: rgba(255, 255, 255, 0.10);
   --border-subtle: rgba(255, 255, 255, 0.18);
   --border-strong: rgba(255, 255, 255, 0.36);
   --border-champagne: rgba(255, 255, 255, 0.36);
+
+  /* Controls & scrollbar */
+  --scrollbar-thumb: #27272e;
+  --scrollbar-thumb-hover: #3d3d46;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
 
   /* Typography */
   --font-display: var(--font-bebas-neue), "Bebas Neue", Arial, sans-serif;
@@ -59,6 +82,69 @@
   --shadow-drawer: -12px 0 48px rgba(0, 0, 0, 0.72);
   --shadow-modal: 0 24px 72px rgba(0, 0, 0, 0.78);
   --shadow-card-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* White (Light) Editorial palette */
+  --bg-obsidian: #ffffff;
+  --bg-surface: #f6f6f5;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-hover: #ececeb;
+  --bg-overlay: rgba(10, 10, 12, 0.48);
+  --bg-header: rgba(255, 255, 255, 0.93);
+  --bg-announcement: #f2f2f0;
+  --bg-footer: #f5f5f4;
+  --bg-tray: #ececeb;
+  --bg-track: #e4e4e7;
+  --bg-progress-fill: linear-gradient(90deg, #52525b, #0b0b0d);
+  --bg-quiz-band: linear-gradient(135deg, #f8f8f7 0%, #efefed 100%);
+  --bg-filter-bar: linear-gradient(180deg, #f8f8f7 0%, #f3f3f2 100%);
+  --bg-sticky-bar: rgba(255, 255, 255, 0.96);
+  --bg-option: #ffffff;
+
+  /* Specular & tactile light surface helpers */
+  --surface-tint: rgba(0, 0, 0, 0.04);
+  --surface-tint-hover: rgba(0, 0, 0, 0.08);
+  --seg-active-bg: #ffffff;
+  --seg-active-border: rgba(0, 0, 0, 0.22);
+  --seg-specular: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-pill-active: 0 2px 10px rgba(0, 0, 0, 0.14);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --table-highlight-bg: rgba(0, 0, 0, 0.045);
+
+  /* Ink */
+  --text-primary: #0b0b0d;
+  --text-secondary: #4c4c52;
+  --text-muted: #71717a;
+  --text-inverse: #ffffff;
+
+  /* Accent (Monochrome Ink) & Status */
+  --accent-champagne: #0b0b0d;
+  --accent-champagne-soft: rgba(11, 11, 13, 0.07);
+  --accent-champagne-hover: #27272a;
+  --status-success: #15803d;
+  --status-warning: #a16207;
+  --status-danger: #b91c1c;
+  --error-bg: rgba(185, 28, 28, 0.08);
+  --error-fg: #991b1b;
+
+  /* Borders */
+  --border-hairline: rgba(0, 0, 0, 0.09);
+  --border-subtle: rgba(0, 0, 0, 0.15);
+  --border-strong: rgba(0, 0, 0, 0.34);
+  --border-champagne: rgba(0, 0, 0, 0.26);
+
+  /* Controls & scrollbar */
+  --scrollbar-thumb: #d4d4d8;
+  --scrollbar-thumb-hover: #a1a1aa;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230b0b0d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* Shadows */
+  --shadow-drawer: -12px 0 42px rgba(0, 0, 0, 0.18);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.18);
+  --shadow-card-hover: 0 16px 34px rgba(0, 0, 0, 0.10);
 }
 
 @media (max-width: 768px) {

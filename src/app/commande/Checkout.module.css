@@ -77,8 +77,8 @@
 }
 
 .select option {
-  background-color: #0e0e10;
-  color: #ffffff;
+  background-color: var(--bg-option);
+  color: var(--text-primary);
 }
 
 .textarea {
@@ -123,9 +123,9 @@
   margin-top: 16px;
   padding: 12px 14px;
   border-radius: var(--radius-xs);
-  background-color: rgba(212, 115, 108, 0.12);
+  background-color: var(--error-bg);
   border: 1px solid rgba(212, 115, 108, 0.45);
-  color: #f4b7b2;
+  color: var(--error-fg);
   font-size: 0.86rem;
 }
 
