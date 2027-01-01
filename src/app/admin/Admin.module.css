@@ -26,8 +26,8 @@
 
 .loginBrand {
   font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: 2.2rem;
+  font-weight: 400;
   letter-spacing: 0.22em;
   text-align: center;
 }
@@ -90,18 +90,18 @@
 
 .brandWord {
   font-family: var(--font-display);
-  font-size: 1.65rem;
-  font-weight: 700;
+  font-size: 1.85rem;
+  font-weight: 400;
   letter-spacing: 0.2em;
 }
 
 .adminPill {
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  padding: 4px 9px;
-  border-radius: var(--radius-xs);
+  padding: 4px 11px;
+  border-radius: var(--radius-full);
   background-color: var(--accent-champagne-soft);
   border: 1px solid var(--border-champagne);
   color: var(--accent-champagne);
@@ -121,7 +121,7 @@
   gap: 24px;
 }
 
-/* Tabs */
+/* Segmented Tabs */
 .tabsRow {
   display: flex;
   align-items: center;
@@ -133,30 +133,44 @@
 }
 
 .tabs {
-  display: flex;
-  gap: 8px;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-tint);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--specular-top);
 }
 
 .tabBtn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 40px;
+  height: 36px;
   padding-inline: 18px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-secondary);
+  transition: all var(--transition-fast);
 }
 
-.tabBtnActive {
+.tabBtn:hover {
+  color: var(--text-primary);
+  background-color: var(--surface-tint-hover);
+}
+
+.tabBtnActive,
+.tabBtnActive:hover {
   background-color: var(--text-primary);
   border-color: var(--text-primary);
   color: var(--text-inverse);
+  font-weight: 600;
+  box-shadow: var(--shadow-pill-active);
 }
 
 /* KPI Grid */
@@ -171,11 +185,12 @@
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   padding: 18px 20px;
+  box-shadow: var(--specular-top);
 }
 
 .kpiLabel {
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -184,11 +199,12 @@
 .kpiVal {
   display: block;
   font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 600;
+  font-size: 2.2rem;
+  font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--text-primary);
   margin-top: 4px;
+  font-variant-numeric: tabular-nums;
 }
 
 .kpiWarn {
@@ -224,11 +240,18 @@
   font-size: 0.88rem;
 }
 
+.fieldSelect option {
+  background-color: #0e0e10;
+  color: #ffffff;
+}
+
 .searchInput {
   min-width: min(320px, 100%);
   width: 320px;
   max-width: 100%;
   height: 40px;
+  padding-inline: 16px;
+  border-radius: var(--radius-full);
 }
 
 .fieldTextarea {
@@ -244,20 +267,31 @@
 
 .filterChip {
   height: 34px;
-  padding-inline: 12px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-subtle);
+  padding-inline: 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-tint);
   font-size: 0.74rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
+  transition: all var(--transition-fast);
 }
 
-.filterChipActive {
-  border-color: var(--accent-champagne);
-  background-color: var(--accent-champagne-soft);
-  color: var(--accent-champagne);
+.filterChip:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: var(--surface-tint-hover);
+}
+
+.filterChipActive,
+.filterChipActive:hover {
+  border-color: var(--text-primary);
+  background-color: var(--text-primary);
+  color: var(--text-inverse);
+  font-weight: 600;
+  box-shadow: var(--shadow-pill-active);
 }
 
 /* Inventory Cards / Rows */
@@ -276,6 +310,7 @@
   grid-template-columns: 64px minmax(190px, 1.2fr) repeat(2, minmax(175px, 1fr)) auto;
   align-items: center;
   gap: 16px;
+  box-shadow: var(--specular-top);
 }
 
 .invCardDirty {
@@ -302,9 +337,9 @@
 
 .invTitle {
   font-family: var(--font-display);
-  font-size: 1.22rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 1.38rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   display: flex;
   align-items: center;
@@ -313,9 +348,9 @@
 }
 
 .invCode {
-  font-size: 0.72rem;
-  padding: 2px 6px;
-  border-radius: 3px;
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
   background-color: var(--bg-obsidian);
   border: 1px solid var(--border-subtle);
   color: var(--accent-champagne);
@@ -465,10 +500,11 @@
 
 .orderCode {
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.55rem;
+  font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--accent-champagne);
+  font-variant-numeric: tabular-nums;
 }
 
 .orderDate {
@@ -553,8 +589,8 @@
 
 .modalTitle {
   font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 600;
+  font-size: 1.7rem;
+  font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

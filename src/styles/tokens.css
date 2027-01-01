@@ -6,10 +6,16 @@
   --bg-surface-hover: #1e1e23;
   --bg-overlay: rgba(0, 0, 0, 0.8);
 
+  /* Specular & tactile dark surface helpers */
+  --surface-tint: rgba(255, 255, 255, 0.035);
+  --surface-tint-hover: rgba(255, 255, 255, 0.075);
+  --shadow-pill-active: 0 2px 12px rgba(255, 255, 255, 0.14);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
   /* Ink */
   --text-primary: #ffffff;
-  --text-secondary: #b4b4b4;
-  --text-muted: #848484;
+  --text-secondary: #aeaeae;
+  --text-muted: #7c7c82;
   --text-inverse: #09090b;
 
   /* Accent (Monochrome White) & Status */
@@ -32,10 +38,10 @@
   --font-sans: var(--font-jost), "Jost", Arial, sans-serif;
 
   /* Radii */
-  --radius-xs: 3px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
   --radius-full: 999px;
 
   /* Layout */

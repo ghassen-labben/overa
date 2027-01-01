@@ -5,12 +5,13 @@
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   overflow: hidden;
+  box-shadow: var(--specular-top);
   transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .card:hover {
   border-color: var(--border-champagne);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -51,28 +52,30 @@
 
 .codeBadge {
   font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  padding: 3px 8px;
-  border-radius: var(--radius-xs);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
   background-color: rgba(6, 6, 7, 0.78);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   backdrop-filter: blur(6px);
+  line-height: 1.15;
 }
 
 .flagBadge {
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  padding: 4px 7px;
-  border-radius: var(--radius-xs);
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
   background-color: rgba(255, 255, 255, 0.14);
   border: 1px solid var(--border-champagne);
   color: var(--accent-champagne);
   backdrop-filter: blur(6px);
+  line-height: 1.15;
 }
 
 .wishBtn {
@@ -119,11 +122,11 @@
 
 .pill {
   font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 3px 6px;
-  border-radius: 3px;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
   border: 1px solid transparent;
   line-height: 1.15;
 }
@@ -136,9 +139,9 @@
 
 .title {
   font-family: var(--font-display);
-  font-size: 1.32rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   line-height: 1.12;
   color: var(--text-primary);
@@ -152,20 +155,23 @@
 .inspired {
   font-size: 0.78rem;
   color: var(--text-secondary);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .inspiredBrand {
   color: var(--text-muted);
 }
 
-/* Format switcher inside card */
+/* Segmented dark toggle tray for 50 ml / 100 ml */
 .sizeRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 4px;
   margin-top: auto;
-  padding-top: 4px;
+  padding: 3px;
+  background-color: #060608;
+  border: 1px solid var(--border-hairline);
+  border-radius: 9px;
 }
 
 .sizeBtn {
@@ -174,24 +180,25 @@
   align-items: center;
   justify-content: center;
   padding: 6px 4px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-obsidian);
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .sizeBtn:hover:not(:disabled) {
-  border-color: var(--border-strong);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .sizeBtnActive {
-  border-color: var(--accent-champagne);
-  background-color: var(--accent-champagne-soft);
+  border-color: rgba(255, 255, 255, 0.42);
+  background-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .sizeLabel {
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-primary);
@@ -199,8 +206,13 @@
 
 .sizePrice {
   font-size: 0.72rem;
-  color: var(--accent-champagne);
-  font-weight: 600;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.sizeBtnActive .sizePrice {
+  color: var(--text-primary);
 }
 
 .metaRow {
@@ -212,10 +224,11 @@
 
 .priceMain {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 .stockBadge {
@@ -240,8 +253,8 @@
 .addBtn {
   width: 100%;
   min-height: 40px;
-  font-size: 0.82rem;
-  letter-spacing: 0.14em;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
 }
 
 @media (max-width: 640px) {
@@ -251,7 +264,7 @@
   }
 
   .title {
-    font-size: 1.12rem;
+    font-size: 1.28rem;
   }
 
   .inspired {
@@ -266,14 +279,14 @@
   }
 
   .codeBadge {
-    font-size: 0.68rem;
-    padding: 2px 5px;
+    font-size: 0.78rem;
+    padding: 2px 7px;
   }
 
   .flagBadge {
-    font-size: 0.52rem;
+    font-size: 0.54rem;
     letter-spacing: 0.08em;
-    padding: 3px 5px;
+    padding: 3px 6px;
   }
 
   .pills {
@@ -286,14 +299,15 @@
     text-align: center;
     font-size: 0.52rem;
     letter-spacing: 0.03em;
-    padding: 3px 2px;
+    padding: 3px 6px;
+    border-radius: var(--radius-full);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .priceMain {
-    font-size: 1.15rem;
+    font-size: 1.32rem;
   }
 
   .stockBadge {
@@ -306,7 +320,7 @@
 
   .addBtn {
     min-height: 38px;
-    font-size: 0.76rem;
+    font-size: 0.86rem;
     padding-inline: 8px;
   }
 }
