@@ -251,8 +251,10 @@
 }
 
 .addBtn {
+  --btn-py: 0.55rem;
+  --btn-px: 1rem;
   width: 100%;
-  min-height: 40px;
+  min-height: 42px;
   font-size: 0.95rem;
   letter-spacing: 0.12em;
 }
@@ -319,8 +321,8 @@
   }
 
   .addBtn {
+    --btn-px: 8px;
     min-height: 38px;
     font-size: 0.86rem;
-    padding-inline: 8px;
   }
 }

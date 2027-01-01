@@ -49,6 +49,7 @@
   gap: 6px;
   font-size: 0.76rem;
   font-weight: 500;
+  line-height: 1;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text-secondary);
@@ -84,6 +85,7 @@
   gap: 6px;
   font-size: 0.76rem;
   font-weight: 500;
+  line-height: 1;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -323,6 +325,7 @@
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 400;
+  line-height: 1;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-primary);
@@ -341,10 +344,17 @@
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 400;
+  line-height: 1;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-secondary);
   min-height: 44px;
+}
+
+.drawerLink svg,
+.drawerBoutiqueBtn svg {
+  flex-shrink: 0;
+  transform: translateY(-0.08em);
 }
 
 .drawerSoonPill {
