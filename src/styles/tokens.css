@@ -1,0 +1,64 @@
+:root {
+  /* Obsidian palette */
+  --bg-obsidian: #060607;
+  --bg-surface: #0e0e11;
+  --bg-surface-elevated: #151519;
+  --bg-surface-hover: #1b1b21;
+  --bg-overlay: rgba(4, 4, 6, 0.78);
+
+  /* Ink */
+  --text-primary: #f7f5f0;
+  --text-secondary: #b5b0a6;
+  --text-muted: #7c776f;
+  --text-inverse: #09090b;
+
+  /* Champagne & Status */
+  --accent-champagne: #d8be8f;
+  --accent-champagne-soft: rgba(216, 190, 143, 0.14);
+  --accent-champagne-hover: #e5cea2;
+  --status-success: #6db38b;
+  --status-warning: #dfb468;
+  --status-danger: #d4736c;
+
+  /* Borders */
+  --border-hairline: rgba(247, 245, 240, 0.09);
+  --border-subtle: rgba(247, 245, 240, 0.15);
+  --border-strong: rgba(247, 245, 240, 0.30);
+  --border-champagne: rgba(216, 190, 143, 0.38);
+
+  /* Typography */
+  --font-display: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-serif: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --container-max: 1280px;
+  --gutter: 32px;
+  --header-announcement-h: 34px;
+  --header-main-h: 72px;
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-luxury);
+  --transition-base: 280ms var(--ease-luxury);
+
+  /* Shadows */
+  --shadow-drawer: -12px 0 48px rgba(0, 0, 0, 0.72);
+  --shadow-modal: 0 24px 72px rgba(0, 0, 0, 0.78);
+  --shadow-card-hover: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 16px;
+    --header-announcement-h: 30px;
+    --header-main-h: 62px;
+  }
+}
