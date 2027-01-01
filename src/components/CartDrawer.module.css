@@ -97,7 +97,7 @@
 
 .progressFill {
   height: 100%;
-  background: linear-gradient(90deg, #b89d6d, var(--accent-champagne));
+  background: linear-gradient(90deg, #b8b8be, #ffffff);
   transition: width 320ms var(--ease-luxury);
 }
 

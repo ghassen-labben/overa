@@ -1,35 +1,35 @@
 :root {
   /* Obsidian palette */
-  --bg-obsidian: #060607;
-  --bg-surface: #0e0e11;
-  --bg-surface-elevated: #151519;
-  --bg-surface-hover: #1b1b21;
-  --bg-overlay: rgba(4, 4, 6, 0.78);
+  --bg-obsidian: #000000;
+  --bg-surface: #0e0e10;
+  --bg-surface-elevated: #161619;
+  --bg-surface-hover: #1e1e23;
+  --bg-overlay: rgba(0, 0, 0, 0.8);
 
   /* Ink */
-  --text-primary: #f7f5f0;
-  --text-secondary: #b5b0a6;
-  --text-muted: #7c776f;
+  --text-primary: #ffffff;
+  --text-secondary: #b4b4b4;
+  --text-muted: #848484;
   --text-inverse: #09090b;
 
-  /* Champagne & Status */
-  --accent-champagne: #d8be8f;
-  --accent-champagne-soft: rgba(216, 190, 143, 0.14);
-  --accent-champagne-hover: #e5cea2;
+  /* Accent (Monochrome White) & Status */
+  --accent-champagne: #ffffff;
+  --accent-champagne-soft: rgba(255, 255, 255, 0.11);
+  --accent-champagne-hover: #d9d9d9;
   --status-success: #6db38b;
   --status-warning: #dfb468;
   --status-danger: #d4736c;
 
   /* Borders */
-  --border-hairline: rgba(247, 245, 240, 0.09);
-  --border-subtle: rgba(247, 245, 240, 0.15);
-  --border-strong: rgba(247, 245, 240, 0.30);
-  --border-champagne: rgba(216, 190, 143, 0.38);
+  --border-hairline: rgba(255, 255, 255, 0.10);
+  --border-subtle: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.36);
+  --border-champagne: rgba(255, 255, 255, 0.36);
 
   /* Typography */
-  --font-display: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
-  --font-serif: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-bebas-neue), "Bebas Neue", Arial, sans-serif;
+  --font-serif: var(--font-jost), "Jost", Arial, sans-serif;
+  --font-sans: var(--font-jost), "Jost", Arial, sans-serif;
 
   /* Radii */
   --radius-xs: 3px;

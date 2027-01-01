@@ -44,7 +44,7 @@ export const OLFACTORY_PILL_STYLES: Record<string, { bg: string; fg: string; bor
   // Genders
   homme: { bg: "#1d1d22", fg: "#f2efe9", border: "rgba(242, 239, 233, 0.22)" },
   femme: { bg: "#241d20", fg: "#f2d8de", border: "rgba(242, 216, 222, 0.22)" },
-  unisexe: { bg: "#1f1d19", fg: "#e5cfa4", border: "rgba(216, 190, 143, 0.30)" },
+  unisexe: { bg: "#1c1c20", fg: "#ffffff", border: "rgba(255, 255, 255, 0.28)" },
   // Accords (restrained satin tones on dark surfaces)
   boise: { bg: "rgba(156, 114, 72, 0.16)", fg: "#e4be92", border: "rgba(156, 114, 72, 0.38)" },
   woody: { bg: "rgba(156, 114, 72, 0.16)", fg: "#e4be92", border: "rgba(156, 114, 72, 0.38)" },

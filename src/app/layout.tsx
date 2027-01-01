@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Bebas_Neue, Jost } from "next/font/google";
 import { SITE_URL } from "@/lib/constants";
 import { getServerCartCookie, getServerLocale, getServerWishlistCookie } from "@/lib/i18n-server";
 import { StoreProvider } from "@/components/StoreProvider";
@@ -10,25 +10,17 @@ import { SearchModal } from "@/components/SearchModal";
 import { WishlistDrawer } from "@/components/WishlistDrawer";
 import "./globals.css";
 
-const barlowCondensed = Barlow_Condensed({
+const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-barlow-condensed",
+  weight: "400",
+  variable: "--font-bebas-neue",
   display: "swap",
 });
 
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant-garamond",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
+const jost = Jost({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta-sans",
+  variable: "--font-jost",
   display: "swap",
 });
 
@@ -110,7 +102,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={locale}
-      className={`${barlowCondensed.variable} ${cormorantGaramond.variable} ${plusJakartaSans.variable}`}
+      className={`${bebasNeue.variable} ${jost.variable}`}
     >
       <body>
         <script
