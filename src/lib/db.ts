@@ -1,14 +1,75 @@
 import fs from "node:fs";
 import path from "node:path";
-import Database from "better-sqlite3";
+import { DatabaseSync, type SQLInputValue, type SQLNamedParams } from "node:sqlite";
 
 const DB_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DB_DIR, "overa.db");
 
-type DbInstance = InstanceType<typeof Database>;
+export interface OveraStatement {
+  all(...params: Array<SQLInputValue | SQLNamedParams>): unknown[];
+  get(...params: Array<SQLInputValue | SQLNamedParams>): unknown;
+  run(...params: Array<SQLInputValue | SQLNamedParams>): { changes: number; lastInsertRowid: number };
+}
+
+export interface OveraDb {
+  exec(sql: string): void;
+  prepare(sql: string): OveraStatement;
+  transaction<T>(fn: () => T): () => T;
+}
 
 declare global {
-  var __overaDb: DbInstance | undefined;
+  var __overaDb: OveraDb | undefined;
+}
+
+function createOveraDb(filePath: string): OveraDb {
+  const raw = new DatabaseSync(filePath);
+  let txDepth = 0;
+
+  return {
+    exec(sql: string) {
+      raw.exec(sql);
+    },
+    prepare(sql: string): OveraStatement {
+      const stmt = raw.prepare(sql);
+      stmt.setAllowUnknownNamedParameters?.(true);
+      return {
+        all(...params) {
+          return stmt.all(...params);
+        },
+        get(...params) {
+          return stmt.get(...params);
+        },
+        run(...params) {
+          const result = stmt.run(...params);
+          return {
+            changes: Number(result.changes),
+            lastInsertRowid: Number(result.lastInsertRowid),
+          };
+        },
+      };
+    },
+    transaction<T>(fn: () => T): () => T {
+      return () => {
+        const isRoot = txDepth === 0;
+        const savepoint = `sp_${txDepth}`;
+        txDepth += 1;
+        raw.exec(isRoot ? "BEGIN IMMEDIATE" : `SAVEPOINT ${savepoint}`);
+        try {
+          const result = fn();
+          raw.exec(isRoot ? "COMMIT" : `RELEASE SAVEPOINT ${savepoint}`);
+          return result;
+        } catch (err) {
+          raw.exec(isRoot ? "ROLLBACK" : `ROLLBACK TO SAVEPOINT ${savepoint}`);
+          if (!isRoot) {
+            raw.exec(`RELEASE SAVEPOINT ${savepoint}`);
+          }
+          throw err;
+        } finally {
+          txDepth -= 1;
+        }
+      };
+    },
+  };
 }
 
 const SEED_PRODUCTS = [
@@ -398,9 +459,8 @@ const SEED_PRODUCTS = [
   },
 ];
 
-function initDatabase(db: DbInstance): void {
-  db.pragma("journal_mode = WAL");
-  db.pragma("foreign_keys = ON");
+function initDatabase(db: OveraDb): void {
+  db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
 
   db.exec(`
     CREATE TABLE IF NOT EXISTS products (
@@ -560,10 +620,10 @@ function initDatabase(db: DbInstance): void {
   }
 }
 
-export function getDb(): DbInstance {
+export function getDb(): OveraDb {
   if (!global.__overaDb) {
     fs.mkdirSync(DB_DIR, { recursive: true });
-    const db = new Database(DB_PATH);
+    const db = createOveraDb(DB_PATH);
     initDatabase(db);
     global.__overaDb = db;
   }

@@ -1,6 +1,6 @@
 # OVERA — Parfums Tunisie
 
-Boutique e-commerce SEO-optimisée pour extraits de parfum inspirés (dupes de luxe) dédiée au marché tunisien, construite avec **Next.js (App Router + TypeScript)**, **Vanilla CSS** et **SQLite** (`better-sqlite3`).
+Boutique e-commerce SEO-optimisée pour extraits de parfum inspirés (dupes de luxe) dédiée au marché tunisien, construite avec **Next.js (App Router + TypeScript)**, **Vanilla CSS** et **SQLite intégré** (`node:sqlite`, sans compilation native).
 
 ## Fonctionnalités clés
 
@@ -15,7 +15,7 @@ Boutique e-commerce SEO-optimisée pour extraits de parfum inspirés (dupes de l
 
 ## Prérequis
 
-- Node.js 20+
+- Node.js 22.5+ (utilise le module intégré `node:sqlite`, aucune dépendance native ni Build Tools requis sur Windows/macOS/Linux)
 - npm 10+
 
 ## Démarrage en local
@@ -24,7 +24,7 @@ Boutique e-commerce SEO-optimisée pour extraits de parfum inspirés (dupes de l
 git clone https://github.com/ghassen-labben/overa.git
 cd overa
 npm install
-cp .env.example .env.local
+cp .env.example .env.local   # Sous Windows CMD : copy .env.example .env.local
 npm run dev
 ```
 
